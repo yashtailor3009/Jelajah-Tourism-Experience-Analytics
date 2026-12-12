@@ -1,0 +1,31 @@
+AttractionId,AttractionCityId,AttractionTypeId,Attraction,AttractionAddress,AttractionCityName,AttractionType
+369,3013,13,Kuta Beach - Bali,Kuta,Bali,Beaches
+481,3013,13,Nusa Dua Beach,"Semenanjung Nusa Dua, Nusa Dua 80517 Indonesia",Bali,Beaches
+640,3013,63,Sacred Monkey Forest Sanctuary,"Jl. Monkey Forest, Ubud 80571 Indonesia",Bali,Nature & Wildlife Areas
+650,3013,13,Sanur Beach,Sanur,Bali,Beaches
+673,3013,13,Seminyak Beach,Seminyak,Bali,Beaches
+737,3013,76,Tanah Lot Temple,"Kecamatan Kediri, Kabupaten Tabanan, Beraban 82121 Indonesia",Bali,Religious Sites
+748,3013,72,Tegalalang Rice Terrace,"Jalan Raya Ceking, Tegalalang 80517 Indonesia",Bali,Points of Interest & Landmarks
+749,3013,93,Tegenungan Waterfall,"Jl. Raya Tegenungan, Kemenuh, Ubud 80581 Indonesia",Bali,Waterfalls
+824,3013,76,Uluwatu Temple,"Jl. Raya Uluwatu Southern part of Bali, Pecatu 80361 Indonesia",Bali,Religious Sites
+841,3013,92,Waterbom Bali,"Jl. Kartika Plaza, Kuta 80361 Indonesia",Bali,Water Parks
+877,3156,13,Balekambang Beach,Malang District,Malang,Beaches
+888,3156,61,Bromo Tengger Semeru National Park,"Asrikaton - Pakis, Malang 65100 Indonesia",Malang,National Parks
+897,3156,93,Coban Rondo Waterfall,Malang District,Malang,Waterfalls
+913,3156,13,Goa Cina Beach,"Dusun Trowotratih, Desa Sitiarjo Kecamatan Sumbermanjing Wetan, Malang 65111 Indonesia",Malang,Beaches
+920,3156,64,Jodipan Colorful Village,"Gang 1 Jodipan, Kesatrian, Kec. Blimbing, Malang 65126 Indonesia",Malang,Neighborhoods
+928,3156,82,Khayangan Reflexology & Massage,Malang,Malang,Spas
+937,3156,72,Malang City Square,"Jl. Merdeka Utara, Malang 65119 Indonesia",Malang,Points of Interest & Landmarks
+947,3156,91,Mount Semeru Volcano,Malang Lumajang,Malang,Volcanos
+949,3156,84,Museum Malang Tempo Doeloe,"Jl. Gajahmada no. 2, Malang 65119 Indonesia",Malang,Speciality Museums
+975,3156,63,Sempu Island,"Sumber Manjing Wetan, Malang 65111 Indonesia",Malang,Nature & Wildlife Areas
+1133,3296,19,Jomblang Cave,"Jetis Wetan, Pacarejo, Semanu 55581 Indonesia",Yogyakarta,Caverns & Caves
+1137,3296,61,Kalibiru National Park,Kulon Progo,Yogyakarta,National Parks
+1166,3296,34,Malioboro Road,Yogyakarta,Yogyakarta,Flea & Street Markets
+1171,3296,91,Merapi Volcano,Yogyakarta,Yogyakarta,Volcanos
+1220,3296,10,Ramayana Ballet at Prambanan,Sleman,Yogyakarta,Ballets
+1225,3296,2,Ratu Boko Temple,Yogyakarta,Yogyakarta,Ancient Ruins
+1238,3296,2,Sewu Temple,Yogyakarta,Yogyakarta,Ancient Ruins
+1278,3296,45,Ullen Sentalu Museum,"Jl. Boyong Taman Wisata, 55581 Indonesia",Yogyakarta,History Museums
+1280,3296,72,Water Castle (Tamansari),"Jl. Taman, 55133 Indonesia",Yogyakarta,Points of Interest & Landmarks
+1297,3296,44,Yogyakarta Palace,Yogyakarta,Yogyakarta,Historic Sites

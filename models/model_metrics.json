@@ -1,0 +1,22 @@
+{
+  "regression": {
+    "R2": 0.1291036890739763,
+    "MAE": 0.7093620035692865,
+    "RMSE": 0.9056623256435385,
+    "Baseline_MAE": 0.7593834118680465,
+    "Baseline_RMSE": 0.9704731161714202,
+    "Unhappy_Recall@3.8": 0.23080459770114942
+  },
+  "classification": {
+    "Accuracy": 0.368033251464198,
+    "Macro_F1": 0.29296880151326965,
+    "Weighted_F1": 0.3927776731474543,
+    "Top2_Accuracy": 0.6262044209333082,
+    "Baseline_Accuracy": 0.40846400906858116,
+    "Baseline_Macro_F1": 0.11600268276324614
+  },
+  "recommender": {
+    "HitRate@3": 0.654,
+    "Popularity_HitRate@3": 0.558
+  }
+}

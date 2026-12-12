@@ -1,0 +1,29 @@
+{
+  "name": "Jelajah Tourism",
+  "dataColors": ["#0B7A75", "#F2A541", "#7BA05B", "#E4572E", "#3D5A80", "#9C6644", "#5FB3A6", "#C5D86D", "#B5838D", "#6D597A"],
+  "background": "#FFFFFF",
+  "foreground": "#13293D",
+  "tableAccent": "#0B7A75",
+  "good": "#0B7A75",
+  "neutral": "#F2A541",
+  "bad": "#E4572E",
+  "maximum": "#13293D",
+  "center": "#F6E7C8",
+  "minimum": "#E4572E",
+  "textClasses": {
+    "title":   {"fontFace": "Segoe UI Semibold", "fontSize": 14, "color": "#13293D"},
+    "header":  {"fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#13293D"},
+    "label":   {"fontFace": "Segoe UI", "fontSize": 10, "color": "#4A5B6A"},
+    "callout": {"fontFace": "Segoe UI Bold", "fontSize": 28, "color": "#13293D"}
+  },
+  "visualStyles": {
+    "*": {"*": {
+      "background": [{"show": true, "color": {"solid": {"color": "#FFFFFF"}}, "transparency": 0}],
+      "border": [{"show": true, "color": {"solid": {"color": "#D8E4E2"}}, "radius": 12}],
+      "dropShadow": [{"show": false}],
+      "title": [{"show": true, "fontColor": {"solid": {"color": "#13293D"}}, "fontSize": 12}]
+    }},
+    "page": {"*": {"background": [{"color": {"solid": {"color": "#EEF4F3"}}, "transparency": 0}]}},
+    "slicer": {"*": {"items": [{"fontColor": {"solid": {"color": "#13293D"}}}]}}
+  }
+}

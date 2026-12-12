@@ -1,0 +1,32 @@
+# Virtual environments
+.venv/
+venv/
+env/
+.venv312/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDE settings
+.vscode/
+.idea/
+
+# Environment variables and secrets
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+
+# Jupyter checkpoints
+.ipynb_checkpoints/

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" width="1520" height="400">
+  <g>
+  <defs><clipPath id="c"><circle cx="100" cy="100" r="96"/></clipPath></defs>
+  <circle cx="100" cy="100" r="96" fill="#0B7A75"/>
+  <g clip-path="url(#c)">
+    <circle cx="100" cy="74" r="17" fill="#F2A541"/>
+    <path d="M0 150 Q25 142 50 150 T100 150 T150 150 T200 150 V200 H0Z" fill="#5FB3A6" opacity=".55"/>
+    <polygon points="36,162 36,146 44,146 44,126 52,126 52,106 60,106 60,86 68,86 68,66 76,66 76,48 84,40 88,40 88,162" fill="#13293D"/>
+    <polygon points="164,162 164,146 156,146 156,126 148,126 148,106 140,106 140,86 132,86 132,66 124,66 124,48 116,40 112,40 112,162" fill="#13293D"/>
+    <rect x="91" y="134" width="5" height="28" rx="1.5" fill="#FFFFFF"/>
+    <rect x="97.5" y="120" width="5" height="42" rx="1.5" fill="#FFFFFF"/>
+    <rect x="104" y="104" width="5" height="58" rx="1.5" fill="#FFFFFF"/>
+    <path d="M0 166 Q25 158 50 166 T100 166 T150 166 T200 166 V200 H0Z" fill="#13293D"/>
+  </g></g>
+  <text x="222" y="112" font-family="Plus Jakarta Sans" font-weight="800" font-size="84" fill="#FFFFFF" letter-spacing="-2">Jelajah</text>
+  <text x="226" y="152" font-family="Plus Jakarta Sans" font-weight="600" font-size="25" fill="#9FD3CC" letter-spacing="1">Tourism Experience Analytics</text>
+</svg>

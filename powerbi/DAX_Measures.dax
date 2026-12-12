@@ -1,0 +1,121 @@
+// ==========================================================================
+// DAX_Measures.dax  —  Jelajah Tourism Analytics (Power BI)
+// --------------------------------------------------------------------------
+// Create a blank table named  _Measures  (Enter data → OK) and add each measure
+// below with "New measure". Format strings are noted in comments.
+// The definitions mirror sql/03_analysis_queries.sql so Power BI, SQL and the
+// Streamlit app report identical numbers.
+// ==========================================================================
+
+// ---------------------------------------------------------------- core KPIs
+Total Visits = COUNTROWS ( fact_visit )                                   // #,0
+Unique Travellers = DISTINCTCOUNT ( fact_visit[UserId] )                  // #,0
+Avg Rating = AVERAGE ( fact_visit[Rating] )                               // 0.00
+Visits per Traveller = DIVIDE ( [Total Visits], [Unique Travellers] )     // 0.00
+
+Promoter % =
+DIVIDE ( CALCULATE ( [Total Visits], fact_visit[Rating] >= 4 ), [Total Visits] )   // 0.0%
+
+Detractor % =
+DIVIDE ( CALCULATE ( [Total Visits], fact_visit[Rating] <= 2 ), [Total Visits] )   // 0.0%
+
+Net Satisfaction = ( [Promoter %] - [Detractor %] ) * 100                // +0;-0
+
+Visit Share % =
+DIVIDE ( [Total Visits], CALCULATE ( [Total Visits], ALLSELECTED () ) )  // 0.0%
+
+// ---------------------------------------------------------------- benchmarks
+Avg Rating (All) = CALCULATE ( [Avg Rating], ALL ( fact_visit ) )
+Rating vs Overall = [Avg Rating] - [Avg Rating (All)]                    // +0.00;-0.00
+
+// Colour rule for bars: use with Format → Bars → fx → Field value
+Rating Colour =
+IF ( [Rating vs Overall] < 0, "#E4572E", "#0B7A75" )
+
+// ---------------------------------------------------------------- time intelligence
+Visits PY =
+CALCULATE ( [Total Visits], SAMEPERIODLASTYEAR ( dim_date[Date] ) )
+
+Visits YoY % = DIVIDE ( [Total Visits] - [Visits PY], [Visits PY] )      // +0.0%;-0.0%
+
+Rating Trend Flag =
+VAR prev = CALCULATE ( [Avg Rating], SAMEPERIODLASTYEAR ( dim_date[Date] ) )
+RETURN IF ( ISBLANK ( prev ), BLANK (), IF ( [Avg Rating] >= prev, "▲", "▼" ) )
+
+Dry Season Share % =
+DIVIDE ( CALCULATE ( [Total Visits], fact_visit[Season] = "Dry Season" ), [Total Visits] )
+
+// ---------------------------------------------------------------- customer behaviour
+One-time Travellers =
+COUNTROWS (
+    FILTER ( VALUES ( fact_visit[UserId] ),
+             CALCULATE ( COUNTROWS ( fact_visit ) ) = 1 ) )
+
+Loyal Travellers (4+) =
+COUNTROWS (
+    FILTER ( VALUES ( fact_visit[UserId] ),
+             CALCULATE ( COUNTROWS ( fact_visit ) ) >= 4 ) )
+
+Loyal Share of Visits % =
+VAR loyal = FILTER ( VALUES ( fact_visit[UserId] ), CALCULATE ( COUNTROWS ( fact_visit ) ) >= 4 )
+RETURN DIVIDE ( CALCULATE ( [Total Visits], loyal ), [Total Visits] )
+
+Single-attraction Travellers % =
+DIVIDE (
+    COUNTROWS ( FILTER ( VALUES ( fact_visit[UserId] ),
+                         CALCULATE ( DISTINCTCOUNT ( fact_visit[AttractionId] ) ) = 1 ) ),
+    [Unique Travellers] )
+
+Repeat Visit % =
+DIVIDE ( CALCULATE ( [Total Visits], fact_visit[IsRepeatVisit] = 1 ), [Total Visits] )
+
+// ---------------------------------------------------------------- ranking
+Attraction Rank (Visits) =
+RANKX ( ALLSELECTED ( dim_attraction[Attraction] ), [Total Visits], , DESC, DENSE )
+
+Attraction Rank (Rating) =
+RANKX ( ALLSELECTED ( dim_attraction[Attraction] ), [Avg Rating], , DESC, DENSE )
+
+Cumulative Visit % (Pareto) =
+VAR cur = [Total Visits]
+VAR tbl = ADDCOLUMNS ( ALLSELECTED ( dim_attraction[Attraction] ), "@v", [Total Visits] )
+RETURN DIVIDE ( SUMX ( FILTER ( tbl, [@v] >= cur ), [@v] ),
+                SUMX ( tbl, [@v] ) )
+
+// Quadrant label for the volume-vs-satisfaction scatter
+Attraction Quadrant =
+VAR medV = MEDIANX ( ALLSELECTED ( dim_attraction[Attraction] ), [Total Visits] )
+VAR avgR = [Avg Rating (All)]
+RETURN
+SWITCH ( TRUE (),
+    [Total Visits] >= medV && [Avg Rating] >= avgR, "Star: protect & scale",
+    [Total Visits] <  medV && [Avg Rating] >= avgR, "Hidden gem: promote",
+    [Total Visits] >= medV && [Avg Rating] <  avgR, "Fix first",
+    "Review" )
+
+// ---------------------------------------------------------------- dynamic text (smart narrative)
+Headline Text =
+"Showing " & FORMAT ( [Total Visits], "#,0" ) & " visits rated "
+    & FORMAT ( [Avg Rating], "0.00" ) & "★ on average ("
+    & FORMAT ( [Rating vs Overall], "+0.00;-0.00" ) & " vs all data)."
+
+// ==========================================================================
+// CALCULATED TABLE: dim_date   (Modeling → New table)
+// ==========================================================================
+// dim_date =
+// ADDCOLUMNS (
+//     CALENDAR ( DATE ( 2013, 1, 1 ), DATE ( 2022, 12, 31 ) ),
+//     "Year",        YEAR ( [Date] ),
+//     "Month No",    MONTH ( [Date] ),
+//     "Month",       FORMAT ( [Date], "MMM" ),
+//     "Quarter",     "Q" & FORMAT ( [Date], "Q" ),
+//     "Season",      IF ( MONTH ( [Date] ) >= 4 && MONTH ( [Date] ) <= 10, "Dry Season", "Wet Season" ),
+//     "Year-Month",  FORMAT ( [Date], "YYYY-MM" ) )
+// Then: sort "Month" by "Month No"; mark as date table; relate dim_date[Date] → fact_visit[VisitDate].
+
+// ==========================================================================
+// CALCULATED COLUMN on fact_visit (for the segment slicer)
+// ==========================================================================
+// Traveller Segment =
+// VAR n = CALCULATE ( COUNTROWS ( fact_visit ), ALLEXCEPT ( fact_visit, fact_visit[UserId] ) )
+// RETURN SWITCH ( TRUE (), n = 1, "One-time", n <= 3, "Occasional (2-3)", "Loyal (4+)" )

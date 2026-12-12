@@ -1,0 +1,13 @@
+# Jelajah Tourism Experience Analytics
+# Tested with Python 3.12 and the versions in brackets.
+pandas>=2.1            # [3.0]
+numpy>=1.26            # [2.5]
+openpyxl>=3.1          # read the raw Excel files
+scikit-learn>=1.4      # [1.9] gradient boosting + cosine similarity
+joblib>=1.3
+plotly>=5.20           # [7.2] interactive charts
+streamlit>=1.50        # [1.68] web app (uses width="stretch")
+matplotlib>=3.8        # static charts for the PDF report
+reportlab>=4.0         # PDF report
+pillow>=10.0
+pytest>=8.0            # tests

@@ -1,0 +1,14 @@
+# Jelajah brand theme for Streamlit
+[theme]
+base = "light"
+primaryColor = "#0B7A75"          # lagoon
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#EEF4F3"   # mist
+textColor = "#13293D"             # volcanic ink
+font = "sans serif"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false

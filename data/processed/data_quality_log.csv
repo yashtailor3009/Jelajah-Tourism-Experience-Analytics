@@ -1,0 +1,16 @@
+Table,Issue,Rows Affected,Action Taken
+City,Missing CityName,1,Filled with 'Unknown City'
+City,"Duplicate / spelling-variant city names (e.g. 'Jakarta', 'Jakarta - Indonesia')",375,Kept ids (users reference them); analysis is done at Country level
+Continent,Placeholder row with value '-' (id 0),1,Renamed to 'Unknown'
+Region,Placeholder row with value '-' (id 0),1,Renamed to 'Unknown'
+Country,Placeholder row with value '-' (id 0),1,Renamed to 'Unknown'
+Mode,Placeholder row with value '-' (id 0),1,Renamed to 'Unknown'
+User,Missing CityId,4,Set to 0 (Unknown)
+User,RegionId contradicts CountryId,1,Re-derived from Country -> Region
+User,ContinentId contradicts CountryId,20,Re-derived from Region -> Continent
+User,User's CityId belongs to a different country than CountryId,6048,Flagged; Country treated as authoritative for geography
+Item,AttractionCityId 1/2/3 points to Cameroon cities in City.xlsx,30,"Remapped to Bali (3013), Malang (3156), Yogyakarta (3296)"
+Updated_Item,"Synthetic placeholder attractions (generic names, text type ids, 'Main Street' addresses, 0 visits)",1668,Excluded from analytics; original 30-row Item table used
+Transaction,Out-of-range Rating / Month / VisitMode,0,Dropped (0 found = clean)
+Transaction,Duplicate TransactionId,0,Dropped
+Transaction,Same user + attraction + month appears more than once,5142,Kept (distinct ids) and flagged IsRepeatVisit
