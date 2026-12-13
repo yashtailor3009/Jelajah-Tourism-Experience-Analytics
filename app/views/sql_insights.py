@@ -26,7 +26,10 @@ def render(df, full):
     c1, c2 = st.columns([1, 2])
     section = c1.selectbox("Theme", sections)
     in_sec = [q for q in qs if q.section == section]
-    q = next(x for x in in_sec if x.title == c2.selectbox("Question", [x.title for x in in_sec]))
+    # Create the widget ONCE, then look the choice up. (Calling selectbox inside a
+    # generator expression creates it once per loop iteration -> DuplicateElementId.)
+    chosen = c2.selectbox("Question", [x.title for x in in_sec], key=f"q_{section}")
+    q = next(x for x in in_sec if x.title == chosen)
 
     result = _run(q.sql)
     ui.insight(q.title, q.insight, q.why, q.action)
